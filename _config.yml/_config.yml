@@ -1,0 +1,18 @@
+title: Practical Tech Lab
+description: Practical Python, AI workflows and developer guides.
+url: "https://praveenkumar010.github.io"
+baseurl: "/practical-tech-lab"
+timezone: Asia/Kolkata
+permalink: /guides/:title/
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+  - jekyll-seo-tag
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: default
+exclude:
+  - README.md
