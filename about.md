@@ -1,9 +1,8 @@
 ---
 layout: default
-title: About Practical Tech Lab
+title: About TechByte
 permalink: /about/
 ---
-# About Practical Tech Lab
 
 An independent learning blog for people building software skills. Our AI-assisted articles aim to deliver original, approachable examples, practical exercises and clear limitations. We do not claim examples have been tested unless testing actually took place.
 
