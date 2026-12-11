@@ -1,0 +1,32 @@
+---
+layout: default
+title: Developer Lab
+description: Practice JavaScript, follow learning paths, review saved guides and test your knowledge.
+permalink: /lab/
+---
+<style>
+.lab-box{border:1px solid var(--line);padding:20px;margin:20px 0;border-radius:8px;background:var(--bg)}.lab-box button{background:var(--soft);color:var(--accent);border:1px solid var(--line);padding:9px 14px;border-radius:5px;cursor:pointer;margin:4px}.lab-box textarea{width:100%;min-height:150px;background:#080d18;color:#d9ffef;border:1px solid var(--line);padding:12px;font:14px monospace}.lab-box output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px}.lab-box iframe{width:100%;height:220px;border:1px solid var(--line);background:white}.lab-box a{overflow-wrap:anywhere}
+</style>
+<section class="lab-box"><h2>01 / Saved guides</h2><ul id="saved-guides"></ul><p id="saved-empty">No saved guides yet. Bookmark an article to find it here.</p></section>
+<section class="lab-box"><h2>02 / Learning paths</h2><p>Start with fundamentals, then practice independently. These paths link to the current tutorial library.</p>
+{% assign topics = "Python,SQL,AI" | split: "," %}
+{% for topic in topics %}
+<h3>{{ topic }} track</h3>
+<ol>{% for post in site.posts reversed %}{% assign hay = post.title | append: " " | append: post.category | downcase %}{% assign needle = topic | downcase %}{% if hay contains needle %}<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>{% endif %}{% endfor %}</ol>
+{% endfor %}
+</section>
+<section class="lab-box"><h2>03 / JavaScript playground</h2><p>Run your own JavaScript in an isolated browser worker. Use console.log to see results. Execution stops after two seconds. No Python runtime is included.</p><label for="lab-code">Your code</label><textarea id="lab-code" spellcheck="false">const numbers = [2, 4, 6];
+console.log(numbers.map(n => n * n));</textarea><button id="run-code" type="button">Run code ▶</button><output id="code-output" aria-live="polite"></output></section>
+<section class="lab-box"><h2>04 / Daily coding challenge</h2><h3 id="challenge-title"></h3><p id="challenge-text"></p><details><summary>Reveal hint</summary><p id="challenge-hint"></p></details></section>
+<section class="lab-box"><h2>05 / Quick knowledge check</h2><p id="quiz-question"></p><div id="quiz-options"></div><output id="quiz-feedback" aria-live="polite"></output><button id="quiz-next" type="button">Next question</button></section>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+try{const saved=JSON.parse(localStorage.getItem('techbyte-bookmarks')||'{}');for(const [path,title] of Object.entries(saved)){if(!path.startsWith('/')||path.startsWith('//')||path.includes('\\'))continue;const u=new URL(path,location.origin);if(u.origin!==location.origin)continue;const li=document.createElement('li'),a=document.createElement('a');a.href=u.href;a.textContent=title;li.append(a);$('saved-guides').append(li)}$('saved-empty').hidden=!!$('saved-guides').children.length}catch{}
+let frame=null,timer=null,token=0;
+$('run-code').onclick=()=>{if(frame)frame.remove();clearTimeout(timer);const current=++token;$('code-output').textContent='Running…';frame=document.createElement('iframe');frame.hidden=true;frame.setAttribute('sandbox','allow-scripts');const code=JSON.stringify($('lab-code').value).replace(/</g,'\\u003c');frame.srcdoc='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; worker-src blob:"><script>const source='+code+';const worker=new Worker(URL.createObjectURL(new Blob(["console.log=(...a)=>postMessage(a.map(x=>String(x)).join(\\" \\"));try{"+source+"\\n}catch(e){postMessage(String(e))}"],{type:"text/javascript"})));worker.onmessage=e=>parent.postMessage({lab:'+current+',line:e.data},"*");worker.onerror=e=>parent.postMessage({lab:'+current+',line:e.message},"*");<\/script>';document.body.append(frame);timer=setTimeout(()=>{frame.remove();frame=null;if($('code-output').textContent==='Running…')$('code-output').textContent='Finished or timed out (no output).'},2000)};
+addEventListener('message',e=>{if(!frame||e.source!==frame.contentWindow||e.data?.lab!==token)return;const out=$('code-output');if(out.textContent==='Running…')out.textContent='';if(out.textContent.length<12000)out.textContent+=String(e.data.line).slice(0,2000)+'\n'});
+const challenges=[['Frequency map','Count each character in banana.','Use a dictionary or Map.'],['Two sum','Find two numbers in [2,7,11,15] that sum to 9.','Store previously seen values.'],['SQL aggregation','Find customers with more than three orders.','Use GROUP BY and HAVING.'],['Sliding window','Find the maximum sum of three consecutive values in [2,1,5,1,3].','Subtract the outgoing value and add the incoming value.'],['Palindrome','Check whether a string reads the same backwards.','Compare characters from both ends.'],['Deduplication','Remove duplicates while preserving input order.','Track seen values in a set.'],['Sorting','Sort records by score descending.','Use a custom sort key.']];const c=challenges[Math.floor(Date.now()/86400000)%challenges.length];$('challenge-title').textContent=c[0];$('challenge-text').textContent=c[1];$('challenge-hint').textContent=c[2];
+const qs=[['Which Python structure stores unique values?',['list','set','tuple'],1,'A set stores unique hashable values.'],['Which SQL clause filters grouped results?',['WHERE','ORDER BY','HAVING'],2,'HAVING filters groups after aggregation.'],['What is binary search complexity on a sorted array?',['O(log n)','O(n)','O(n²)'],0,'Each step halves the search space.'],['Which HTTP method is typically used to retrieve data?',['POST','GET','DELETE'],1,'GET requests retrieve representations.']];let i=0;function quiz(){const q=qs[i];$('quiz-question').textContent=q[0];$('quiz-feedback').textContent='';$('quiz-options').replaceChildren();q[1].forEach((v,j)=>{const b=document.createElement('button');b.type='button';b.textContent=v;b.onclick=()=>{$('quiz-feedback').textContent=(j===q[2]?'Correct! ':'Try again. ')+q[3]};$('quiz-options').append(b)})} $('quiz-next').onclick=()=>{i=(i+1)%qs.length;quiz()};quiz();
+})();
+</script>
