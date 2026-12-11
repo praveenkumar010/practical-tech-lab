@@ -6,13 +6,15 @@ layout: null
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="{{ '/' | relative_url }}" aria-label="TechByte home"><span class="brand-icon" aria-hidden="true">&lt;/&gt;</span><span>Tech<span>Byte</span></span></a><div class="nav-links"><a href="{{ '/' | relative_url }}#guides">Guides</a><a href="{{ '/about/' | relative_url }}">About</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a><a href="https://github.com/praveenkumar010/practical-tech-lab">GitHub ↗</a></div></nav></header>
 <main id="main" class="wrap">
-<section class="hero" aria-labelledby="hero-title"><div><p class="eyebrow">Learn by building</p><h1 id="hero-title">Small lessons.<br><span class="accent">Real tech skills.</span></h1><p>Practical tutorials for Python, SQL, AI and software development. Clear explanations, runnable examples and exercises to build your confidence.</p><a class="button" href="#guides">Explore free guides <span aria-hidden="true">↓</span></a></div><div class="terminal"><div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>learning.py</span></div><pre><code><span class="accent">skills</span> = ["Python", "SQL", "AI"]
+<section class="hero" aria-labelledby="hero-title"><div><p class="eyebrow"><span class="signal" aria-hidden="true"></span> SYSTEM ONLINE / LEARN BY BUILDING</p><h1 id="hero-title">Level up.<br><span class="accent">Build the future.</span></h1><p>Practical tutorials for Python, SQL, AI and software development. Clear explanations, runnable examples and exercises to build your confidence.</p><a class="button" href="#guides">Enter the learning lab <span aria-hidden="true">↓</span></a></div><div class="terminal"><div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>learning.py</span></div><pre><code><span class="accent">skills</span> = ["Python", "SQL", "AI"]
 for skill in skills:
     print(f"Build with {skill}")
 
 <span class="accent"># Start small. Keep building.</span></code></pre></div></section>
+<div class="stats-strip" aria-label="Library overview"><div class="stat-tile"><strong>{{ site.posts.size }}</strong><span>Published guides</span></div><div class="stat-tile"><strong>FREE</strong><span>Open access</span></div><div class="stat-tile"><strong>01 → ∞</strong><span>Keep learning</span></div></div>
 <section id="guides" aria-labelledby="guides-title"><div class="section-head"><div><p class="eyebrow">The learning library</p><h2 id="guides-title">Explore the latest guides</h2><p>Find a topic and put it into practice.</p></div><span id="result-count" class="count" role="status">{{ site.posts.size }} guides</span></div>
 <div class="filters" id="filters" hidden><label class="field" for="guide-search">Search tutorials<input id="guide-search" type="search" placeholder="Try Python, SQL, JSON…" autocomplete="off"></label><label class="field" for="guide-category">Category<select id="guide-category"><option value="">All categories</option></select></label></div>
+<div class="topic-bar" id="topic-bar" hidden aria-label="Quick topic filters"></div>
 <div class="grid" id="guide-grid">{% for post in site.posts %}<article class="card" data-category="{{ post.category | default: 'Guide' | escape }}"><span class="badge">{{ post.category | default: 'Guide' | escape }}</span><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3><p>{{ post.description | escape }}</p><div class="card-bottom"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b %Y" }}</time><a class="read" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}">Read guide →</a></div></article>{% endfor %}</div><p id="empty-state" class="empty" hidden>No matching guides. Try a different search or category.</p>
 {% if site.posts.size == 0 %}<p class="empty">Guides will appear here as they are published.</p>{% endif %}
 </section>
@@ -28,7 +30,15 @@ for skill in skills:
   if (!cards.length) return;
   const categories = [...new Set(cards.map(card => card.dataset.category))].sort((a,b) => a.localeCompare(b));
   for (const name of categories) category.add(new Option(name, name));
+  const bar = document.getElementById('topic-bar');
+  for (const name of ['', ...categories]) {
+    const button = document.createElement('button');
+    button.type = 'button'; button.textContent = name || 'All guides'; button.dataset.value = name;
+    button.addEventListener('click', () => { category.value = name; filter(); });
+    bar.append(button);
+  }
   const filter = () => {
+    for (const button of bar.children) button.setAttribute('aria-pressed', String(button.dataset.value === category.value));
     const query = search.value.trim().toLowerCase();
     let visible = 0;
     for (const card of cards) {
@@ -42,5 +52,7 @@ for skill in skills:
   search.addEventListener('input', filter);
   category.addEventListener('change', filter);
   document.getElementById('filters').hidden = false;
+  bar.hidden = false;
+  filter();
 })();
 </script></body></html>
