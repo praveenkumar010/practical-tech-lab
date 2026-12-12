@@ -1,0 +1,11 @@
+---
+layout: default
+title: Developer Toolbox
+permalink: /toolbox/
+description: Free browser-based developer utilities.
+---
+<label for="tool">Utility</label><select id="tool"><option>JSON format</option><option>Regex match</option><option>Base64 encode</option><option>Base64 decode</option><option>UUID</option><option>Password</option><option>Markdown preview</option><option>Text comparison</option><option>Timestamp</option><option>CSV to JSON</option><option>QR code</option></select>
+<label for="source">Input</label><textarea id="source" rows="8" style="width:100%"></textarea>
+<label for="extra">Pattern or second text (where applicable)</label><textarea id="extra" rows="3" style="width:100%"></textarea>
+<button id="convert" type="button">Run utility</button><pre id="result" aria-live="polite"></pre><div id="preview"></div><p>QR codes are generated locally; a free library loads from a CDN only when needed. Do not encode passwords or private information.</p>
+<script src="{{ '/assets/js/toolbox.js' | relative_url }}" defer></script>

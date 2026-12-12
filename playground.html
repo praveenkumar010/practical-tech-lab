@@ -1,0 +1,12 @@
+---
+layout: default
+title: Python and SQL Playground
+description: Execute Python and SQLite queries locally in your browser.
+permalink: /playground/
+---
+<p>Code runs in a sandboxed frame. The first run downloads a free runtime from a CDN; do not enter secrets. Python and SQL state reset each run.</p>
+<label for="runtime">Language</label><select id="runtime"><option>Python</option><option>SQL</option></select>
+<label for="source">Code</label><textarea id="source" rows="10">print(sum(range(1, 11)))</textarea>
+<button id="execute" type="button">Run</button> <button id="stop" type="button">Stop</button>
+<pre id="result" aria-live="polite"></pre>
+<script src="{{ '/assets/js/playground.js' | relative_url }}" defer></script>
