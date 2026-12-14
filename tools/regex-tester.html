@@ -1,0 +1,12 @@
+---
+layout: default
+title: "Online JavaScript Regex Tester"
+description: "Test a regular expression against sample text and see up to 100 match positions."
+permalink: /tools/regex-tester/
+tool: "Regex match"
+sample: "Order AB-123\nOrder CD-456"
+extra: "[A-Z]{2}-\\d{3}"
+instructions: "Enter text and a regular expression without surrounding slashes. The result shows matched text and zero-based positions."
+limitations: "Uses JavaScript regular expressions with the global flag, not Python or PCRE syntax. Input and pattern lengths are limited; a worker timeout prevents most slow patterns from freezing the page."
+---
+{% include individual-tool.html %}
