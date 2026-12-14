@@ -1,0 +1,12 @@
+---
+layout: default
+title: "Online JSON Formatter and Validator"
+description: "Format and validate JSON with readable indentation in your browser."
+permalink: /tools/json-formatter/
+tool: "JSON format"
+sample: "{\"name\":\"Asha\",\"active\":true,\"roles\":[\"developer\",\"tester\"]}"
+extra: ""
+instructions: "Paste JSON, then select Run utility. Invalid syntax produces an error instead of silently changing the document."
+limitations: "Use double quotes for keys and strings. Comments and trailing commas are not valid JSON. Repeated property names can be collapsed by JSON.parse, and very large integers may lose precision; do not use this tool for lossless financial data."
+---
+{% include individual-tool.html %}
