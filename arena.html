@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Coding Arena
+description: Practice Python coding challenges with visible test cases and review common software engineering interview questions.
 permalink: /arena/
 ---
 <h2>Python coding challenges</h2><p>Write a function named solve. All tests are visible, run locally in an isolated frame, and have a 45-second limit including runtime loading.</p><label for="challenge">Challenge</label><select id="challenge"><option value="sum">Array sum</option><option value="unique">Unique values in order</option><option value="palindrome">Palindrome</option></select><p id="challenge-description"></p><pre id="cases"></pre><label for="solution">Python solution</label><textarea id="solution" rows="8" spellcheck="false"></textarea><button id="judge" type="button">Run test cases</button><button id="judge-stop" type="button">Stop</button><pre id="judge-result" aria-live="polite"></pre><script defer src="{{ '/assets/js/judge.js' | relative_url }}"></script><h2>Practice by predicting results</h2><p>Enter a JSON value for each test case. These exercises check outputs, not submitted code.</p><div id="arena"></div><p id="score" role="status"></p><script>
