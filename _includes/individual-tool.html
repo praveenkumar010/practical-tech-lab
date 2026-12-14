@@ -1,0 +1,12 @@
+<form onsubmit="return false">
+<select id="tool" aria-label="Utility" hidden><option>{{ page.tool | escape }}</option></select>
+<div{% if page.tool == "UUID" %} hidden{% endif %}><label for="source">{% if page.tool == "Password" %}Password length{% else %}Input{% endif %}</label><textarea id="source" rows="{% if page.tool == 'Password' %}1{% else %}8{% endif %}" style="width:100%" spellcheck="false">{{ page.sample | escape }}</textarea></div>
+<div{% unless page.tool == "Regex match" or page.tool == "Text comparison" %} hidden{% endunless %}><label for="extra">{% if page.tool == "Regex match" %}Regular expression{% else %}Revised text{% endif %}</label><textarea id="extra" rows="3" style="width:100%" spellcheck="false">{{ page.extra | escape }}</textarea></div>
+<button id="convert" type="button">Run utility</button>
+<pre id="result" aria-live="polite"></pre><div id="preview"></div>
+</form>
+<noscript><p>Enable JavaScript to run this utility.</p></noscript>
+<h2>How to use it</h2><p>{{ page.instructions | escape }}</p>
+<h2>Limitations and privacy</h2><p>{{ page.limitations | escape }}</p><p>Processing is performed in your browser; do not paste sensitive data. The QR utility downloads a library on demand.</p>
+<p><a href="{{ '/toolbox/' | relative_url }}">All developer utilities</a> · <a href="{{ '/playground/' | relative_url }}">Python and SQL playground</a></p>
+<script src="{{ '/assets/js/toolbox.js' | relative_url }}" defer></script>
