@@ -5,12 +5,12 @@ sitemap: false
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>{{ '/' | absolute_url | xml_escape }}</loc></url>
-  <url><loc>{{ '/about/' | absolute_url | xml_escape }}</loc></url>
+  <url><loc>{{ site.canonical_origin | append: '/' | xml_escape }}</loc></url>
+  {% assign public_pages = site.pages | where: "layout", "default" | sort: "url" %}
+  {% for item in public_pages %}{% unless item.sitemap == false or item.url == '/' %}
+  <url><loc>{{ item.url | prepend: site.canonical_origin | xml_escape }}</loc></url>
+  {% endunless %}{% endfor %}
   {% for post in site.posts %}{% unless post.sitemap == false %}
-  <url>
-    <loc>{{ post.url | absolute_url | xml_escape }}</loc>
-    <lastmod>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</lastmod>
-  </url>
+  <url><loc>{{ post.url | prepend: site.canonical_origin | xml_escape }}</loc><lastmod>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</lastmod></url>
   {% endunless %}{% endfor %}
 </urlset>
