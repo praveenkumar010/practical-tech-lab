@@ -9,3 +9,5 @@ description: Free browser-based developer utilities.
 <label for="extra">Pattern or second text (where applicable)</label><textarea id="extra" rows="3" style="width:100%"></textarea>
 <button id="convert" type="button">Run utility</button><pre id="result" aria-live="polite"></pre><div id="preview"></div><p>QR codes are generated locally; a free library loads from a CDN only when needed. Do not encode passwords or private information.</p>
 <script src="{{ '/assets/js/toolbox.js' | relative_url }}" defer></script>
+
+<section><h2>Explore individual utilities</h2><ul>{% assign utility_pages = site.pages | where_exp: "p", "p.tool != nil" | sort: "title" %}{% for utility in utility_pages %}<li><a href="{{ utility.url | relative_url }}">{{ utility.title | escape }}</a> — {{ utility.description | escape }}</li>{% endfor %}</ul></section>

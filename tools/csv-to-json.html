@@ -1,0 +1,12 @@
+---
+layout: default
+title: "Online CSV to JSON Converter"
+description: "Convert CSV rows into JSON objects using the header row as object keys."
+permalink: /tools/csv-to-json/
+tool: "CSV to JSON"
+sample: "name,city\nAsha,\"Pune, India\"\nRavi,Belagavi"
+extra: ""
+instructions: "Paste a comma-separated table with a header. Quoted commas and escaped quotes are supported; the result is a JSON array."
+limitations: "Values remain strings. Duplicate headers and unequal row widths produce errors. This lightweight parser is not a full strict CSV validator, so verify unusual input with a production CSV library."
+---
+{% include individual-tool.html %}
