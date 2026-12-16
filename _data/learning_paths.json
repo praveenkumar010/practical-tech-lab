@@ -1,0 +1,116 @@
+[
+  {
+    "key": "python",
+    "name": "Python",
+    "level": "Beginner to practical",
+    "description": "Start with a quiz project, then learn collections and work with real files and databases.",
+    "steps": [
+      {
+        "name": "Start with a seven-session quiz project",
+        "url": "/guides/python-first-week-quiz-project/",
+        "level": "Beginner",
+        "prerequisite": "No prior coding experience"
+      },
+      {
+        "name": "Count values with dictionaries",
+        "url": "/guides/python-dictionary-frequency-map/",
+        "level": "Beginner",
+        "prerequisite": "Loops and dictionaries"
+      },
+      {
+        "name": "Read and write expense CSV files",
+        "url": "/guides/python-csv-expense-tracker/",
+        "level": "Practice",
+        "prerequisite": "Functions and lists"
+      },
+      {
+        "name": "Validate JSON and API responses",
+        "url": "/guides/python-json-validation-format-api-responses/",
+        "level": "Practice",
+        "prerequisite": "Dictionaries and exceptions"
+      },
+      {
+        "name": "Build a small SQLite task database",
+        "url": "/guides/python-sqlite-task-database/",
+        "level": "Practice",
+        "prerequisite": "Functions and basic SQL"
+      }
+    ]
+  },
+  {
+    "key": "sql",
+    "name": "SQL & SQLite",
+    "level": "Foundations to practical",
+    "description": "Start with basic queries, then build reports using grouping, joins and window functions.",
+    "steps": [
+      {
+        "name": "Your first SQL queries",
+        "url": "/guides/sql-first-queries/",
+        "level": "Beginner",
+        "prerequisite": "No SQL experience"
+      },
+      {
+        "name": "Summarize sales with GROUP BY",
+        "url": "/guides/sql-group-by-having-vs-where/",
+        "level": "Practice",
+        "prerequisite": "SELECT and WHERE"
+      },
+      {
+        "name": "Join customers and orders",
+        "url": "/guides/sql-left-join-customer-order-summary/",
+        "level": "Practice",
+        "prerequisite": "Basic SELECT and tables"
+      },
+      {
+        "name": "Find missing records with NOT EXISTS",
+        "url": "/guides/sql-not-exists-missing-records/",
+        "level": "Practice",
+        "prerequisite": "Joins and subqueries"
+      },
+      {
+        "name": "Rank rows with window functions",
+        "url": "/guides/sql-window-functions-top-per-group/",
+        "level": "Advanced",
+        "prerequisite": "Grouping and joins"
+      }
+    ]
+  },
+  {
+    "key": "backend",
+    "name": "Backend foundations",
+    "level": "Python knowledge recommended",
+    "description": "A practical bridge from Python to data formats, database operations and testing; not a complete web framework course.",
+    "steps": [
+      {
+        "name": "Understand JSON responses",
+        "url": "/guides/python-json-validation-format-api-responses/",
+        "level": "Practice",
+        "prerequisite": "Python dictionaries"
+      },
+      {
+        "name": "Build a task database",
+        "url": "/guides/python-sqlite-task-database/",
+        "level": "Practice",
+        "prerequisite": "Python and SQL basics"
+      },
+      {
+        "name": "Encode query parameters",
+        "url": "/guides/python-urlencode-query-parameters/",
+        "level": "Practice",
+        "prerequisite": "Strings and HTTP basics"
+      },
+      {
+        "name": "Test API query parameters",
+        "url": "/guides/python-unittest-api-query-parameters/",
+        "level": "Practice",
+        "prerequisite": "Python functions"
+      },
+      {
+        "name": "Handle transaction rollback",
+        "url": "/guides/python-sqlite-transaction-rollback/",
+        "level": "Advanced",
+        "prerequisite": "SQLite transactions"
+      }
+    ]
+  }
+]
