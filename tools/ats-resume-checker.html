@@ -1,0 +1,94 @@
+---
+layout: null
+title: Free ATS Resume Checker
+description: Check resume readability and job keywords free, without login. Get actionable suggestions in your browser.
+permalink: /tools/ats-resume-checker/
+tool: ats-resume-checker
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Free ATS Resume Checker | TechByte</title><meta name="description" content="Free resume checker with PDF, DOCX and text support, transparent scoring and job description keyword matching. No login required."><link rel="canonical" href="https://techbyte.pages.dev/tools/ats-resume-checker/"><style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#f5f7fb;color:#17253b}main,nav,footer{max-width:1040px;margin:auto;padding:20px}nav{display:flex;gap:20px;align-items:center}a{color:#1751a6}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:12px 0}h2{margin-top:0;font-size:1.25rem}p{margin:8px 0 16px}.tag{font-size:.85rem;font-weight:700;color:#146b5e} .panel{background:#fff;padding:22px;border:1px solid #dce3ee;border-radius:16px;margin:16px 0;box-shadow:0 3px 12px #17253b08}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid .panel{margin:0}label{display:block;font-weight:650;margin:10px 0 5px}textarea,input{font:inherit;max-width:100%}textarea{width:100%;padding:10px;border:1px solid #a7b5c7;border-radius:8px;resize:vertical}button{font:inherit;font-weight:650;border:1px solid #2459a6;border-radius:8px;padding:10px 16px;background:#2459a6;color:white;cursor:pointer;margin:8px 6px 4px 0}button.secondary{background:white;color:#2459a6}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #e39e29;outline-offset:2px}button:disabled{opacity:.5;cursor:wait}.muted{color:#526176;font-size:.9rem}.score{font-size:2.5rem;line-height:1.2;font-weight:750;color:#1751a6}.meter{height:12px;background:#e4eaf2;border-radius:8px;overflow:hidden;margin:12px 0}.meter span{display:block;height:100%;background:#16786b;width:0%;transition:width .25s}ul{padding-left:24px}li{margin:7px 0}.pass{color:#176b4d}.warn{color:#985312}.chips{overflow-wrap:anywhere;white-space:pre-wrap}.privacy{border-left:4px solid #16786b;padding-left:12px}footer{color:#526176} [hidden]{display:none!important}@media(max-width:720px){.grid{grid-template-columns:1fr}main{padding:14px}.panel{padding:16px}nav{flex-wrap:wrap}}
+</style></head><body><nav><a href="{{ '/' | relative_url }}"><strong>TechByte</strong></a><a href="{{ '/toolbox/' | relative_url }}">Developer tools</a></nav><main><p class="tag">FREE CAREER TOOL · NO ACCOUNT REQUIRED</p><h1>Free ATS Resume Checker</h1><p>Find common resume issues and compare your skills with a job description. Every check and suggestion is available for free.</p><p class="privacy">Your resume is processed in this browser, not uploaded to TechByte. PDF parsing loads a pinned PDF.js library from a public CDN; pasted text and DOCX parsing require no external library. This page has no ads or analytics scripts.</p>
+<div class="grid"><section class="panel"><h2>1. Your resume</h2><label for="file">Upload PDF, DOCX or TXT (max 10 MB)</label><input id="file" type="file" accept=".pdf,.docx,.txt"><p class="muted" id="status" role="status" aria-live="polite">Or paste resume text below. Scanned PDFs require OCR elsewhere.</p><label for="resume">Resume text (editable)</label><textarea id="resume" rows="12" placeholder="Paste your resume here"></textarea></section><section class="panel"><h2>2. Job description (optional)</h2><label for="jd">Paste the job description</label><textarea id="jd" rows="7" placeholder="Paste a specific job posting to compare keywords"></textarea><button id="generate" class="secondary" type="button">Suggest keywords</button><label for="keywords">Keywords to check (comma separated)</label><textarea id="keywords" rows="4" placeholder="Python, SQL, project management"></textarea><p class="muted">Review suggested terms and remove irrelevant words before analyzing.</p></section></div>
+<button id="run" type="button">Analyze resume — free</button><button id="clear" type="button" class="secondary">Clear all</button><p id="error" role="alert"></p><section id="results" hidden aria-live="polite"><div class="grid"><div class="panel"><h2>Resume readiness</h2><div id="score" class="score"></div><div class="meter"><span id="bar"></span></div><p id="wordcount" class="muted"></p><p>Ten transparent checks, worth 10 points each.</p></div><div class="panel"><h2>Job keyword coverage</h2><div id="match" class="score"></div><div class="meter"><span id="matchbar"></span></div><p class="muted">Exact keyword presence, not a hiring prediction.</p></div></div><div class="panel"><h2>All checks and fixes</h2><ul id="checks"></ul></div><div class="panel" id="keywordsResult" hidden><h2>Job keyword details</h2><h3>Found</h3><p class="chips" id="found"></p><h3>Not found</h3><p class="chips" id="missing"></p><p>Only add skills you genuinely have. Review the job description for synonyms and context.</p></div><div class="panel"><h2>Review extracted text</h2><p>Check the editable resume text above for missing characters, wrong reading order, or lost content. This tool does not reliably detect tables, columns, font sizes, headers or images.</p><button id="report" class="secondary" type="button">Download text report</button></div></section>
+<section class="panel"><h2>How this checker works</h2><p>The readiness score checks common textual signals: contact details, standard sections, qualifications, dates, action verbs, measurable achievements and text length. Job keyword coverage is a separate exact-term comparison. These are rule-based estimates, not a commercial ATS's score or a prediction of interview selection.</p><h2>Is it really free?</h2><p>Yes. No account, payment, API key or locked suggestions. This tool runs in your browser.</p><h2>Which files are supported?</h2><p>Text-based PDF, modern DOCX and UTF-8 plain text. Password-protected, scanned or unusually formatted documents may need manual text extraction.</p></section></main><footer>TechByte · <a href="{{ '/toolbox/' | relative_url }}">Explore more tools</a></footer>
+<script type="module">
+function analyzeResume(text){
+ const lines=text.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+ const has=(re)=>re.test(text);
+ const section=(re)=>lines.some(l=>re.test(l.replace(/[:\-–—]\s*$/,"").trim()));
+ const bullets=lines.filter(l=>/^[•●▪◦*\-–]\s*/.test(l));
+ const action=/^(?:[•●▪◦*\-–]\s*)?(built|developed|implemented|created|designed|managed|led|analyzed|analysed|improved|reduced|increased|delivered|integrated|trained|tested|automated|optimized|optimised|supported|maintained|collaborated|resolved|deployed|evaluated|launched|engineered|conducted|coordinated|processed|achieved|organized|organised|handled|assisted|wrote|prepared|performed)\b/i;
+ const achievements=lines.filter(l=>action.test(l)&&/\b\d[\d,.]*\s*(?:%|percent|users?|records?|samples?|hours?|minutes?|days?|projects?|apis?|clients?|cycles?|engines?|reports?|requests?|transactions?|customers?|tests?|x\b)/i.test(l));
+ const words=text.trim().split(/\s+/).filter(Boolean).length;
+ const items=[
+ [10,"Email address",has(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i),"Include a professional email address."],
+ [10,"Phone number",has(/(?:\+?\d[\d ().-]{7,}\d)/),"Include a reachable phone number with country code."],
+ [10,"Skills section",section(/^(?:technical |core |key |professional )?skills(?: & technologies)?$/i),"Use a standard Skills or Technical Skills heading."],
+ [10,"Education section",section(/^(education|academic qualifications|academic background)$/i),"Use a standard Education heading."],
+ [10,"Experience or projects",section(/^(?:(?:professional|work|relevant|internship) experience|experience|work history|employment|internships?|(?:academic |technical |personal |selected )?projects)$/i),"Add an Experience, Internship or Projects section."],
+ [10,"Degree or qualification",has(/\b(?:bachelor|master|diploma|degree|b\.?\s?tech|b\.?\s?e\.?|b\.?\s?sc|m\.?\s?tech|m\.?\s?sc|ph\.?d|bba|mba|bca|mca)\b/i),"State your degree or highest relevant qualification."],
+ [10,"Dates",has(/\b(?:19|20)\d{2}\s*(?:[-–—]|to|\/)\s*(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*)?(?:(?:19|20)\d{2}|present|current)\b/i),"Include consistent date ranges for education or experience."],
+ [10,"Action-oriented statements",lines.filter(l=>action.test(l)).length>=3,"Start at least three achievements with strong action verbs."],
+ [10,"Measurable achievement",achievements.length>0,"Add a truthful measurable outcome, such as records processed, time saved or model performance."],
+ [10,"Text length",words>=120&&words<=1000,"Aim for concise, substantive text (roughly 120–1,000 words for this heuristic)."]
+ ];
+ return {score:items.reduce((s,i)=>s+(i[2]?i[0]:0),0),items,words,bulletCount:bullets.length};
+}
+function suggestTerms(jd){
+ const stop=new Set(("a an the and or of to in for on with as at by from is are be been being we you your our their this that will can must should may have has had not all any more most who what how when where work working experience years year role team skills skill strong ability required requirements preferred qualifications qualification knowledge understanding excellent good environment related relevant using use support including across job position candidate responsibilities responsibility plus highly company business degree bachelor opportunity looking develop development based within such about other both new day apply hiring equal employer").split(" "));
+ const normalized=jd.toLowerCase();
+ const special=["machine learning","deep learning","data analysis","data science","rest api","rest apis","project management","communication skills","problem solving","software engineering","computer vision","natural language processing","cloud computing","ci/cd","c++","c#",".net","node.js","react.js","power bi","sql server","unit testing","version control","customer service"];
+ const found=special.filter(x=>normalized.includes(x));
+ const count=new Map();
+ for(const token of normalized.match(/[a-z][a-z0-9+#.-]*/g)||[]){const t=token.replace(/[.-]+$/,"");if(t.length<3||stop.has(t)||found.some(p=>p.split(" ").includes(t)))continue;count.set(t,(count.get(t)||0)+1);}
+ return [...new Set([...found,...[...count].sort((a,b)=>b[1]-a[1]).map(x=>x[0])])].slice(0,30);
+}
+function matchTerms(text,keywords){
+ const terms=[...new Set(keywords.split(/[,;\n]/).map(x=>x.trim().toLowerCase()).filter(Boolean))].slice(0,100);
+ const normalized=text.toLowerCase().replace(/\s+/g," ");
+ const matches=terms.filter(t=>new RegExp("(^|[^a-z0-9+#])"+t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/\s+/g,"\\s+")+"(?=$|[^a-z0-9+#])","i").test(normalized));
+ return {score:terms.length?Math.round(100*matches.length/terms.length):null,matches,missing:terms.filter(t=>!matches.includes(t))};
+}
+const $=id=>document.getElementById(id);
+let generation=0, reportText="";
+async function docxText(buffer){
+ const v=new DataView(buffer), b=new Uint8Array(buffer);let end=-1;
+ for(let i=b.length-22;i>=Math.max(0,b.length-65557);i--){if(v.getUint32(i,true)===0x06054b50&&i+22+v.getUint16(i+20,true)===b.length){end=i;break;}}
+ if(end<0)throw Error("Invalid DOCX archive");
+ const n=v.getUint16(end+10,true);let off=v.getUint32(end+16,true);
+ for(let k=0;k<n;k++){
+  if(off+46>b.length||v.getUint32(off,true)!==0x02014b50)throw Error("Invalid DOCX directory");
+  const flags=v.getUint16(off+8,true),method=v.getUint16(off+10,true),size=v.getUint32(off+20,true),outSize=v.getUint32(off+24,true),nl=v.getUint16(off+28,true),el=v.getUint16(off+30,true),cl=v.getUint16(off+32,true),local=v.getUint32(off+42,true);
+  const name=new TextDecoder().decode(b.subarray(off+46,off+46+nl));off+=46+nl+el+cl;
+  if(name!=="word/document.xml")continue;
+  if(flags&1||outSize>4000000||local+30>b.length||v.getUint32(local,true)!==0x04034b50)throw Error("Unsupported or oversized DOCX");
+  const start=local+30+v.getUint16(local+26,true)+v.getUint16(local+28,true);
+  if(start+size>b.length)throw Error("Invalid DOCX data");
+  let xml;
+  if(method===0){xml=new TextDecoder().decode(b.subarray(start,start+size));}
+  else if(method===8){
+   const reader=new Blob([b.subarray(start,start+size)]).stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader();const chunks=[];let total=0;
+   while(true){const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>4000000){await reader.cancel();throw Error("DOCX text too large");}chunks.push(value);}
+   xml=await new Blob(chunks).text();
+  }else throw Error("Unsupported DOCX compression");
+  const doc=new DOMParser().parseFromString(xml,"application/xml");if(doc.querySelector("parsererror"))throw Error("Invalid document XML");
+  const ns="http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+  return [...doc.getElementsByTagNameNS(ns,"p")].map(p=>[...p.getElementsByTagNameNS(ns,"t")].map(t=>t.textContent).join("")).join("\n");
+ }
+ throw Error("DOCX document text not found");
+}
+async function pdfText(buffer){
+ const base="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/";
+ const pdfjs=await import(base+"pdf.min.mjs");pdfjs.GlobalWorkerOptions.workerSrc=base+"pdf.worker.min.mjs";
+ const task=pdfjs.getDocument({data:new Uint8Array(buffer),isEvalSupported:false,disableFontFace:true,stopAtErrors:true});
+ try{const doc=await task.promise;if(doc.numPages>30)throw Error("PDF exceeds 30 pages");const pages=[];
+ for(let i=1;i<=doc.numPages;i++){const page=await doc.getPage(i);const content=await page.getTextContent();let line="",lastY=null;const lines=[];
+ for(const item of content.items){if(typeof item.str!=="string")continue;const y=item.transform?.[5];if(lastY!==null&&Math.abs(y-lastY)>3&&line.trim()){lines.push(line.trim());line="";}line+=(line?" ":"")+item.str;if(item.hasEOL&&line.trim()){lines.push(line.trim());line="";}lastY=y??lastY;}if(line.trim())lines.push(line.trim());pages.push(lines.join("\n"));}return pages.join("\n\n");}finally{await task.destroy();}
+}
+$("file").addEventListener("change",async()=>{const f=$("file").files[0];if(!f)return;const g=++generation;$("run").disabled=true;$("status").textContent="Reading file locally…";$("results").hidden=true;$("error").textContent="";
+ try{if(f.size>10*1024*1024)throw Error("File is larger than 10 MB");const ext=f.name.split(".").pop().toLowerCase();let text;if(ext==="txt")text=await f.text();else if(ext==="docx")text=await docxText(await f.arrayBuffer());else if(ext==="pdf")text=await pdfText(await f.arrayBuffer());else throw Error("Choose PDF, DOCX or TXT");if(g!==generation)return;if(text.trim().length<30)throw Error("Very little text extracted. Paste text or use a text-based document.");$("resume").value=text;$("status").textContent="Text extracted. Review it before analyzing.";}catch(e){if(g===generation){$("status").textContent="Could not extract file: "+e.message+". You can paste the resume text instead.";}}finally{if(g===generation)$("run").disabled=false;}});
+$("generate").onclick=()=>{$("keywords").value=suggestTerms($("jd").value).join(", ");};
+$("run").onclick=()=>{const text=$("resume").value.trim();if(text.length<30){$("error").textContent="Enter at least 30 characters of resume text.";$("results").hidden=true;return;}if(text.length>200000){$("error").textContent="Resume text is too long.";$("results").hidden=true;return;}$("error").textContent="";if(!$("keywords").value.trim()&&$("jd").value.trim())$("generate").click();const a=analyzeResume(text),m=matchTerms(text,$("keywords").value);$("score").textContent=a.score+"/100";$("bar").style.width=a.score+"%";$("wordcount").textContent=a.words+" words · extracted text checks";$("match").textContent=m.score===null?"Not checked":m.score+"%";$("matchbar").style.width=(m.score||0)+"%";$("checks").replaceChildren();for(const [points,label,pass,fix] of a.items){const li=document.createElement("li");const strong=document.createElement("strong");strong.className=pass?"pass":"warn";strong.textContent=(pass?"PASS · ":"FIX · ")+label+" ("+(pass?points:0)+"/"+points+")";li.append(strong);if(!pass)li.append(document.createTextNode(" — "+fix));$("checks").append(li);}$("keywordsResult").hidden=m.score===null;$("found").textContent=m.matches.join(", ")||"None";$("missing").textContent=m.missing.join(", ")||"None";reportText=["TechByte resume readiness: "+a.score+"/100","Keyword coverage: "+(m.score===null?"Not checked":m.score+"%"),"Rule-based estimates, not an employer ATS score.",...a.items.map(([p,l,ok,f])=>(ok?"PASS ":"FIX ")+l+(ok?"":": "+f)),"Found: "+m.matches.join(", "),"Missing: "+m.missing.join(", ")].join("\n");$("results").hidden=false;$("results").scrollIntoView({behavior:"smooth",block:"start"});};
+$("clear").onclick=()=>{generation++;for(const id of ["file","resume","jd","keywords"])$(id).value="";$("results").hidden=true;$("checks").replaceChildren();$("found").textContent="";$("missing").textContent="";$("error").textContent="";$("status").textContent="Or paste resume text below.";$("run").disabled=false;reportText="";};
+$("report").onclick=()=>{if(!reportText)return;const url=URL.createObjectURL(new Blob([reportText],{type:"text/plain"}));const a=document.createElement("a");a.href=url;a.download="techbyte-resume-report.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+</script></body></html>
