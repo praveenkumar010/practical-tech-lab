@@ -3,8 +3,14 @@
     "key": "python",
     "name": "Python",
     "level": "Beginner to practical",
-    "description": "Start with a quiz project, then learn collections and work with real files and databases.",
+    "description": "Learn variables, build a quiz and work with collections, files and databases.",
     "steps": [
+      {
+        "name": "Learn variables and write your first program",
+        "url": "/guides/python-variables-first-program/",
+        "level": "Beginner",
+        "prerequisite": "No programming experience"
+      },
       {
         "name": "Start with a seven-session quiz project",
         "url": "/guides/python-first-week-quiz-project/",
