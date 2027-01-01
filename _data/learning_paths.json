@@ -13,6 +13,13 @@
         "module": "Getting started"
       },
       {
+        "name": "Make decisions and repeat actions",
+        "url": "/guides/python-if-for-first-steps/",
+        "level": "Beginner",
+        "prerequisite": "Variables, numbers and print",
+        "module": "Getting started"
+      },
+      {
         "name": "Start with a seven-session quiz project",
         "url": "/guides/python-first-week-quiz-project/",
         "level": "Beginner",
