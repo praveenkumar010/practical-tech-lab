@@ -20,6 +20,13 @@
         "module": "Python foundations"
       },
       {
+        "name": "Use operators and Boolean values",
+        "url": "/guides/python-operators-and-booleans/",
+        "level": "Beginner",
+        "prerequisite": "Variables and numbers",
+        "module": "Python foundations"
+      },
+      {
         "name": "Make decisions and repeat actions",
         "url": "/guides/python-if-for-first-steps/",
         "level": "Beginner",
@@ -27,10 +34,24 @@
         "module": "Python foundations"
       },
       {
+        "name": "Repeat with while loops",
+        "url": "/guides/python-while-loops/",
+        "level": "Beginner",
+        "prerequisite": "Conditions and Boolean operators",
+        "module": "Python foundations"
+      },
+      {
         "name": "Learn lists and dictionaries",
         "url": "/guides/python-lists-and-dictionaries/",
         "level": "Beginner",
         "prerequisite": "Variables and for loops",
+        "module": "Collections and functions"
+      },
+      {
+        "name": "Understand tuples and sets",
+        "url": "/guides/python-tuples-and-sets/",
+        "level": "Beginner",
+        "prerequisite": "Lists and for loops",
         "module": "Collections and functions"
       },
       {
@@ -103,6 +124,27 @@
         "level": "Beginner",
         "prerequisite": "No SQL experience",
         "module": "Getting started"
+      },
+      {
+        "name": "Filter rows and handle NULL",
+        "url": "/guides/sql-filtering-null/",
+        "level": "Beginner",
+        "prerequisite": "SELECT and basic WHERE",
+        "module": "Filtering and sorting"
+      },
+      {
+        "name": "Insert, update and delete rows",
+        "url": "/guides/sql-update-delete-safely/",
+        "level": "Beginner",
+        "prerequisite": "SELECT and WHERE",
+        "module": "Changing data"
+      },
+      {
+        "name": "Calculate aggregates and group rows",
+        "url": "/guides/sql-aggregates-basics/",
+        "level": "Beginner",
+        "prerequisite": "SELECT, WHERE and NULL",
+        "module": "Summarizing and joining data"
       },
       {
         "name": "Summarize sales with GROUP BY",

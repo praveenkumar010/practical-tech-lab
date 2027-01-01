@@ -70,4 +70,4 @@ Expected rows: SQL Starter (180), then Python Basics (250).
 
 ## Next step
 
-Continue with grouping and aggregate functions in the SQL learning path. 
+Continue with [filtering and NULL values]({{ '/guides/sql-filtering-null/' | relative_url }}), or return to the [SQL learning path]({{ '/learn/' | relative_url }}#sql). 

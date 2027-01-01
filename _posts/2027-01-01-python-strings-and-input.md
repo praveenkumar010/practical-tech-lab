@@ -47,6 +47,6 @@ If the user types ` Asha `, the greeting is `Hello, Asha!`. `input()` returns a 
 2. Predict the difference between `"2" + "3"` and `2 + 3`, then try both.
 3. Ask for a favourite language and print it in a greeting.
 
-Next: [decisions and loops]({{ '/guides/python-if-for-first-steps/' | relative_url }}).
+Next: [operators and Boolean values]({{ '/guides/python-operators-and-booleans/' | relative_url }}).
 
 Return to the [Python learning path]({{ '/learn/' | relative_url }}#python).

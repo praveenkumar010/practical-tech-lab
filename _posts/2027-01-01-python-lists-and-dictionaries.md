@@ -100,6 +100,6 @@ For a new choice, `get` starts at zero; every occurrence increases its count by 
 3. Create a list of three numbers and print its first and last values.
 4. Add a new name and score to `scores`, then use `get` to look up a missing name.
 
-Try the examples in the [Python playground]({{ '/playground/' | relative_url }}). Next, learn to [write reusable functions]({{ '/guides/python-functions-basics/' | relative_url }}), or return to the [Python learning path]({{ '/learn/' | relative_url }}#python).
+Try the examples in the [Python playground]({{ '/playground/' | relative_url }}). Next, learn to [understand tuples and sets]({{ '/guides/python-tuples-and-sets/' | relative_url }}), or return to the [Python learning path]({{ '/learn/' | relative_url }}#python).
 
 Read more in the [official Python tutorial on data structures](https://docs.python.org/3/tutorial/datastructures.html).
