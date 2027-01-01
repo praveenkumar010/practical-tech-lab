@@ -73,9 +73,9 @@ For text containing a valid whole number, `int("4")` produces the integer `4`. A
 - `Print(...)` fails because Python uses the lowercase name `print`.
 - Leaving quotes off `Notebook` makes Python look for a variable with that name.
 - The example uses whole currency units to keep arithmetic simple. Real money applications need a deliberate rounding policy and an appropriate representation, such as integer minor units or `decimal.Decimal`; binary floating-point values can introduce rounding surprises.
-- These snippets do not accept user input yet. The next project introduces `input()` and comparisons.
+- These snippets do not accept user input yet. The next lesson introduces `input()` and strings.
 
-Continue with [the seven-session Python quiz project]({{ '/guides/python-first-week-quiz-project/' | relative_url }}) or return to the [Python learning path]({{ '/learn/' | relative_url }}#python).
+Continue with [strings and user input]({{ '/guides/python-strings-and-input/' | relative_url }}) or return to the [Python learning path]({{ '/learn/' | relative_url }}#python).
 
 ## Official references
 

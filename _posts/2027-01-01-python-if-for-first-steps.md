@@ -73,7 +73,7 @@ If the list is empty, the loop body does not run, and the final count is zero. T
 
 **Common mistakes:** forgetting a colon, indenting the final `print` inside the loop, or writing `=` instead of `==` for an equality comparison. Python names and keywords are case-sensitive.
 
-Next, follow the [seven-session quiz project]({{ '/guides/python-first-week-quiz-project/' | relative_url }}), or return to the [Python learning path]({{ '/learn/' | relative_url }}#python). The quiz also introduces input, functions and lists in more detail.
+Next, learn about [lists and dictionaries]({{ '/guides/python-lists-and-dictionaries/' | relative_url }}), or return to the [Python learning path]({{ '/learn/' | relative_url }}#python).
 
 Read the official Python tutorial for [if statements and for statements](https://docs.python.org/3/tutorial/controlflow.html).
 

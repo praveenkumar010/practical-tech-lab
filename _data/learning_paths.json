@@ -3,63 +3,91 @@
     "key": "python",
     "name": "Python",
     "level": "Beginner to practical",
-    "description": "Learn variables, build a quiz and work with collections, files and databases.",
+    "description": "Build Python foundations step by step, then apply them in practical projects.",
     "steps": [
       {
         "name": "Learn variables and write your first program",
         "url": "/guides/python-variables-first-program/",
         "level": "Beginner",
         "prerequisite": "No programming experience",
-        "module": "Getting started"
+        "module": "Python foundations"
+      },
+      {
+        "name": "Work with strings and user input",
+        "url": "/guides/python-strings-and-input/",
+        "level": "Beginner",
+        "prerequisite": "Variables and print",
+        "module": "Python foundations"
       },
       {
         "name": "Make decisions and repeat actions",
         "url": "/guides/python-if-for-first-steps/",
         "level": "Beginner",
         "prerequisite": "Variables, numbers and print",
-        "module": "Getting started"
-      },
-      {
-        "name": "Start with a seven-session quiz project",
-        "url": "/guides/python-first-week-quiz-project/",
-        "level": "Beginner",
-        "prerequisite": "No prior coding experience",
-        "module": "Getting started"
+        "module": "Python foundations"
       },
       {
         "name": "Learn lists and dictionaries",
         "url": "/guides/python-lists-and-dictionaries/",
         "level": "Beginner",
         "prerequisite": "Variables and for loops",
-        "module": "Collections"
+        "module": "Collections and functions"
+      },
+      {
+        "name": "Write reusable functions",
+        "url": "/guides/python-functions-basics/",
+        "level": "Beginner",
+        "prerequisite": "Variables, conditions and loops",
+        "module": "Collections and functions"
       },
       {
         "name": "Count values with dictionaries",
         "url": "/guides/python-dictionary-frequency-map/",
         "level": "Beginner",
         "prerequisite": "Loops and dictionaries",
-        "module": "Collections"
+        "module": "Collections and functions"
+      },
+      {
+        "name": "Start with a seven-session quiz project",
+        "url": "/guides/python-first-week-quiz-project/",
+        "level": "Beginner",
+        "prerequisite": "No prior coding experience",
+        "module": "Build a quiz"
+      },
+      {
+        "name": "Handle errors and exceptions",
+        "url": "/guides/python-errors-and-exceptions/",
+        "level": "Beginner",
+        "prerequisite": "Strings, conditions and functions",
+        "module": "Files and errors"
+      },
+      {
+        "name": "Read and write text files",
+        "url": "/guides/python-files-basics/",
+        "level": "Beginner",
+        "prerequisite": "Functions and exceptions",
+        "module": "Files and errors"
       },
       {
         "name": "Read and write expense CSV files",
         "url": "/guides/python-csv-expense-tracker/",
         "level": "Practice",
         "prerequisite": "Functions and lists",
-        "module": "Working with data"
+        "module": "Practical data projects"
       },
       {
         "name": "Validate JSON and API responses",
         "url": "/guides/python-json-validation-format-api-responses/",
         "level": "Practice",
         "prerequisite": "Dictionaries and exceptions",
-        "module": "Working with data"
+        "module": "Practical data projects"
       },
       {
         "name": "Build a small SQLite task database",
         "url": "/guides/python-sqlite-task-database/",
         "level": "Practice",
         "prerequisite": "Functions and basic SQL",
-        "module": "Working with data"
+        "module": "Practical data projects"
       }
     ]
   },
