@@ -22,3 +22,11 @@ body{background:radial-gradient(ellipse at 85% 0%,#28123880,transparent 45%),var
 .stat-tile strong{display:block;color:var(--accent);font:700 clamp(18px,3vw,27px) ui-monospace,monospace}.stat-tile span{font-size:13px;color:var(--muted)}
 .topic-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.topic-bar button{cursor:pointer;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:8px 12px;font-size:13px}.topic-bar button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
 @media(max-width:480px){.stats-strip{gap:6px}.stat-tile{padding:10px 8px}.stat-tile span{font-size:11px}.nav-links{gap:12px}.hero h1{font-size:38px}}
+
+/* Cross-page navigation remains usable when view transitions are unavailable. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 140ms; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
