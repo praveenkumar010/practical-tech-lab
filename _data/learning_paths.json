@@ -9,37 +9,43 @@
         "name": "Learn variables and write your first program",
         "url": "/guides/python-variables-first-program/",
         "level": "Beginner",
-        "prerequisite": "No programming experience"
+        "prerequisite": "No programming experience",
+        "module": "Getting started"
       },
       {
         "name": "Start with a seven-session quiz project",
         "url": "/guides/python-first-week-quiz-project/",
         "level": "Beginner",
-        "prerequisite": "No prior coding experience"
+        "prerequisite": "No prior coding experience",
+        "module": "Getting started"
       },
       {
         "name": "Count values with dictionaries",
         "url": "/guides/python-dictionary-frequency-map/",
         "level": "Beginner",
-        "prerequisite": "Loops and dictionaries"
+        "prerequisite": "Loops and dictionaries",
+        "module": "Collections"
       },
       {
         "name": "Read and write expense CSV files",
         "url": "/guides/python-csv-expense-tracker/",
         "level": "Practice",
-        "prerequisite": "Functions and lists"
+        "prerequisite": "Functions and lists",
+        "module": "Working with data"
       },
       {
         "name": "Validate JSON and API responses",
         "url": "/guides/python-json-validation-format-api-responses/",
         "level": "Practice",
-        "prerequisite": "Dictionaries and exceptions"
+        "prerequisite": "Dictionaries and exceptions",
+        "module": "Working with data"
       },
       {
         "name": "Build a small SQLite task database",
         "url": "/guides/python-sqlite-task-database/",
         "level": "Practice",
-        "prerequisite": "Functions and basic SQL"
+        "prerequisite": "Functions and basic SQL",
+        "module": "Working with data"
       }
     ]
   },
@@ -53,31 +59,36 @@
         "name": "Your first SQL queries",
         "url": "/guides/sql-first-queries/",
         "level": "Beginner",
-        "prerequisite": "No SQL experience"
+        "prerequisite": "No SQL experience",
+        "module": "Getting started"
       },
       {
         "name": "Summarize sales with GROUP BY",
         "url": "/guides/sql-group-by-having-vs-where/",
         "level": "Practice",
-        "prerequisite": "SELECT and WHERE"
+        "prerequisite": "SELECT and WHERE",
+        "module": "Summarizing and joining data"
       },
       {
         "name": "Join customers and orders",
         "url": "/guides/sql-left-join-customer-order-summary/",
         "level": "Practice",
-        "prerequisite": "Basic SELECT and tables"
+        "prerequisite": "Basic SELECT and tables",
+        "module": "Summarizing and joining data"
       },
       {
         "name": "Find missing records with NOT EXISTS",
         "url": "/guides/sql-not-exists-missing-records/",
         "level": "Practice",
-        "prerequisite": "Joins and subqueries"
+        "prerequisite": "Joins and subqueries",
+        "module": "Queries and analysis"
       },
       {
         "name": "Rank rows with window functions",
         "url": "/guides/sql-window-functions-top-per-group/",
         "level": "Advanced",
-        "prerequisite": "Grouping and joins"
+        "prerequisite": "Grouping and joins",
+        "module": "Queries and analysis"
       }
     ]
   },
@@ -91,31 +102,36 @@
         "name": "Understand JSON responses",
         "url": "/guides/python-json-validation-format-api-responses/",
         "level": "Practice",
-        "prerequisite": "Python dictionaries"
+        "prerequisite": "Python dictionaries",
+        "module": "Data and storage"
       },
       {
         "name": "Build a task database",
         "url": "/guides/python-sqlite-task-database/",
         "level": "Practice",
-        "prerequisite": "Python and SQL basics"
+        "prerequisite": "Python and SQL basics",
+        "module": "Data and storage"
       },
       {
         "name": "Encode query parameters",
         "url": "/guides/python-urlencode-query-parameters/",
         "level": "Practice",
-        "prerequisite": "Strings and HTTP basics"
+        "prerequisite": "Strings and HTTP basics",
+        "module": "URLs and testing"
       },
       {
         "name": "Test API query parameters",
         "url": "/guides/python-unittest-api-query-parameters/",
         "level": "Practice",
-        "prerequisite": "Python functions"
+        "prerequisite": "Python functions",
+        "module": "URLs and testing"
       },
       {
         "name": "Handle transaction rollback",
         "url": "/guides/python-sqlite-transaction-rollback/",
         "level": "Advanced",
-        "prerequisite": "SQLite transactions"
+        "prerequisite": "SQLite transactions",
+        "module": "Transactions"
       }
     ]
   }
