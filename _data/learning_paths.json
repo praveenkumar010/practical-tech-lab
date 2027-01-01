@@ -218,5 +218,34 @@
         "module": "Transactions"
       }
     ]
+  },
+  {
+    "key": "html",
+    "name": "HTML",
+    "level": "Beginner",
+    "description": "Start building web pages with semantic content, links and forms.",
+    "steps": [
+      {
+        "name": "Create your first HTML page",
+        "url": "/guides/html-first-page/",
+        "level": "Beginner",
+        "prerequisite": "No HTML experience",
+        "module": "Getting started"
+      },
+      {
+        "name": "Add links and lists",
+        "url": "/guides/html-links-and-lists/",
+        "level": "Beginner",
+        "prerequisite": "HTML document and elements",
+        "module": "Page content"
+      },
+      {
+        "name": "Build an accessible form",
+        "url": "/guides/html-forms-accessibility/",
+        "level": "Beginner",
+        "prerequisite": "Elements and attributes",
+        "module": "Forms"
+      }
+    ]
   }
 ]
