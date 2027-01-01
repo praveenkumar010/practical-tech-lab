@@ -27,6 +27,13 @@
         "module": "Getting started"
       },
       {
+        "name": "Learn lists and dictionaries",
+        "url": "/guides/python-lists-and-dictionaries/",
+        "level": "Beginner",
+        "prerequisite": "Variables and for loops",
+        "module": "Collections"
+      },
+      {
         "name": "Count values with dictionaries",
         "url": "/guides/python-dictionary-frequency-map/",
         "level": "Beginner",
