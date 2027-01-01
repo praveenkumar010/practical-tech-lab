@@ -47,4 +47,4 @@ The assertion passed in a local Python test. Warning suppression is only for thi
 
 This checks exact file names only; it does not detect case-insensitive collisions, path traversal, decompression bombs or malformed payloads. Do not extract untrusted archives based solely on this check. Try a unique-name fixture, then extend the check to report occurrence counts and reject case-folded collisions when targeting a case-insensitive filesystem.
 
-See the [Python zipfile reference](https://docs.python.org/3/library/zipfile.html) and explore the [developer toolbox]({{ '/toolbox/' | relative_url }}).
+See the [Python zipfile reference](https://docs.python.org/3/library/zipfile.html).

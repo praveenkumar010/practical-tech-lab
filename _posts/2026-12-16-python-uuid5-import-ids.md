@@ -44,6 +44,6 @@ A stable identifier alone does not make an import idempotent. Enforce uniqueness
 - Design a unique database constraint and an update policy for repeated records.
 - Try an unambiguous JSON encoding for the colon example.
 
-Compare with the [random UUID generator]({{ '/tools/uuid-generator/' | relative_url }}) for cases where repeatability is not required.
+For cases where repeatability is not required, Python's standard library also provides random UUIDs.
 
 Reference: [Python uuid documentation](https://docs.python.org/3/library/uuid.html).
